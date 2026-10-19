@@ -130,8 +130,19 @@ mà không cần chạy lại test.
 
 ## Bản online (Vercel)
 
-Chưa kiểm tra — điền sau khi deploy: URL, ngày kiểm thử, kết quả chạy lại
-`PLAYWRIGHT_BASE_URL=<url> npx playwright test --project=chromium`.
+- URL: <https://viec-hoc-smoky.vercel.app>
+- Repository: <https://github.com/seanguyxn35/viec-hoc> (nhánh `main`)
+- Ngày kiểm thử: 19/10/2026
+- Biến môi trường trên Vercel: chỉ `NEXT_PUBLIC_SUPABASE_URL` và
+  `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, cùng project Supabase với bản local.
+  Không khai báo biến `TEST_*` trên Vercel.
+
+| Kiểm tra | Kết quả |
+| -------- | ------- |
+| `curl` các trang | `/` → 307 sang `/tasks`; `/login`, `/tasks` → 200 |
+| `curl /api/tasks` không token | 401 `{"error":"Chưa đăng nhập"}`, `Cache-Control: no-store` |
+| `PLAYWRIGHT_BASE_URL=https://viec-hoc-smoky.vercel.app npx playwright test --project=chromium` | **16 passed, 0 failed** (1,8 phút): T01–T12 đều đạt trên bản online, gồm đăng nhập, CRUD + reload, 390 px, mất mạng, 401/400/404 và tách dữ liệu A/B (API và RLS) |
+| Dữ liệu sau khi test | Tài khoản A và B không còn dòng `[e2e]` nào |
 
 ## Câu hỏi chứng minh hiểu bài
 
