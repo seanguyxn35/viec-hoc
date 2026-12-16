@@ -25,7 +25,7 @@ export default function App() {
 
   return (
     <main>
-      <h1>Việc cần làm</h1>
+      <h1>Việc cần làm của tôi</h1>
       <form onSubmit={add}>
         <label htmlFor="title">Tên công việc</label>
         <div className="row">
