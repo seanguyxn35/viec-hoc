@@ -48,3 +48,17 @@ it('bấm Xóa thì việc biến mất', async () => {
   expect(screen.queryByText('Việc thừa')).not.toBeInTheDocument()
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
 })
+
+it('lọc theo Chưa xong và Đã xong', async () => {
+  localStorage.setItem('todos', JSON.stringify([
+    { id: '1', title: 'Việc A', done: false },
+    { id: '2', title: 'Việc B', done: true },
+  ]))
+  render(<App />)
+  await userEvent.click(screen.getByRole('button', { name: 'Chưa xong' }))
+  expect(screen.getByText('Việc A')).toBeInTheDocument()
+  expect(screen.queryByText('Việc B')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Đã xong' }))
+  expect(screen.getByText('Việc B')).toBeInTheDocument()
+  expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
+})

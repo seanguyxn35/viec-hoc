@@ -26,3 +26,11 @@ test('xóa một việc', async ({ page }) => {
   await page.getByRole('button', { name: 'Xóa' }).click()
   await expect(page.getByText('Nộp báo cáo')).toBeHidden()
 })
+
+test('thêm, hoàn thành rồi lọc', async ({ page }) => {
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await page.getByRole('button', { name: 'Chưa xong' }).click()
+  await expect(page.getByText('Nộp báo cáo')).toBeHidden()
+  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await expect(page.getByText('Nộp báo cáo')).toBeVisible()
+})

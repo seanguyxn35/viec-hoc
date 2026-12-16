@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
-import { createTask, countRemaining, toggleTask, removeTask } from './lib/todo'
+import { createTask, countRemaining, toggleTask, removeTask, filterTasks } from './lib/todo'
 import { loadTasks, saveTasks } from './lib/storage'
 
+const FILTERS = [['all', 'Tất cả'], ['active', 'Chưa xong'], ['done', 'Đã xong']]
+
 export default function App() {
+  const [filter, setFilter] = useState('all')
   const [tasks, setTasks] = useState(loadTasks)
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
@@ -32,8 +35,15 @@ export default function App() {
       </form>
       {error && <p role="alert">{error}</p>}
       <p>Còn {countRemaining(tasks)} việc</p>
+      <div className="row">
+        {FILTERS.map(([key, label]) => (
+          <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+            {label}
+          </button>
+        ))}
+      </div>
       <ul>
-        {tasks.map((t) => (
+        {filterTasks(tasks, filter).map((t) => (
           <li key={t.id}>
             <label>
               <input type="checkbox" checked={t.done} onChange={() => setTasks(toggleTask(tasks, t.id))} />
