@@ -41,3 +41,10 @@ it('đánh dấu hoàn thành thì bộ đếm giảm', async () => {
   await userEvent.click(screen.getByRole('checkbox', { name: 'Học bài' }))
   expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
 })
+
+it('bấm Xóa thì việc biến mất', async () => {
+  await add('Việc thừa')
+  await userEvent.click(screen.getByRole('button', { name: 'Xóa' }))
+  expect(screen.queryByText('Việc thừa')).not.toBeInTheDocument()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})
