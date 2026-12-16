@@ -16,3 +16,8 @@ test('tải lại trang vẫn còn dữ liệu', async ({ page }) => {
   await page.reload()
   await expect(page.getByText('Nộp báo cáo')).toBeVisible()
 })
+
+test('thêm rồi hoàn thành một việc', async ({ page }) => {
+  await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
+  await expect(page.getByText('Còn 0 việc')).toBeVisible()
+})

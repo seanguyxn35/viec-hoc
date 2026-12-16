@@ -35,3 +35,9 @@ it('đọc lại danh sách đã lưu trong localStorage', () => {
   render(<App />)
   expect(screen.getByText('Đã lưu')).toBeInTheDocument()
 })
+
+it('đánh dấu hoàn thành thì bộ đếm giảm', async () => {
+  await add('Học bài')
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Học bài' }))
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})
