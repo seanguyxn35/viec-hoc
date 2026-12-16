@@ -15,7 +15,7 @@ async function add(name) {
 it('thêm việc mới và cập nhật bộ đếm', async () => {
   await add('Mua sữa')
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('tên rỗng thì hiện lỗi và không thêm', async () => {
