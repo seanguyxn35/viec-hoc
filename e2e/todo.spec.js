@@ -21,3 +21,8 @@ test('thêm rồi hoàn thành một việc', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
   await expect(page.getByText('Còn 0 việc')).toBeVisible()
 })
+
+test('xóa một việc', async ({ page }) => {
+  await page.getByRole('button', { name: 'Xóa' }).click()
+  await expect(page.getByText('Nộp báo cáo')).toBeHidden()
+})
